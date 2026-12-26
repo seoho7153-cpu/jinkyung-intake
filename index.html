@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<!-- 버섯차 사전 문진 — 단독 실행형(single-file) 배포본. 외부 CSS/JS/폰트/이미지 없이 이 파일 하나로 동작합니다. 원본: mini-apps/jinkyung-intake/ -->
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3F6354">
+<meta name="application-name" content="버섯차 문진표">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="버섯차 문진표">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233F6354'/%3E%3Cpath d='M11 34c0-13 9.4-22 21-22s21 9 21 22c0 2.6-1.8 4-4.4 4H15.4c-2.6 0-4.4-1.4-4.4-4z' fill='%23F7F6F1'/%3E%3Cpath d='M24.5 38h15v8.5c0 4.7-3.4 7.5-7.5 7.5s-7.5-2.8-7.5-7.5z' fill='%23DCE7E0'/%3E%3Ccircle cx='24' cy='28' r='3' fill='%233F6354'/%3E%3Ccircle cx='35' cy='24' r='2.4' fill='%233F6354'/%3E%3Ccircle cx='43' cy='31' r='2.2' fill='%233F6354'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233F6354'/%3E%3Cpath d='M11 34c0-13 9.4-22 21-22s21 9 21 22c0 2.6-1.8 4-4.4 4H15.4c-2.6 0-4.4-1.4-4.4-4z' fill='%23F7F6F1'/%3E%3Cpath d='M24.5 38h15v8.5c0 4.7-3.4 7.5-7.5 7.5s-7.5-2.8-7.5-7.5z' fill='%23DCE7E0'/%3E%3Ccircle cx='24' cy='28' r='3' fill='%233F6354'/%3E%3Ccircle cx='35' cy='24' r='2.4' fill='%233F6354'/%3E%3Ccircle cx='43' cy='31' r='2.2' fill='%233F6354'/%3E%3C/svg%3E">
+<title>버섯차 문진표</title>
+<style>
+/* 버섯차 사전 문진 — 차분한 약방·웰니스 문진표
+ * 지면은 따뜻한 오프화이트, 카드는 흰색, 글자는 짙은 보태니컬 차콜, 포인트는 세이지.
+ * 주의가 필요한 곳에만 테라코타를 쓴다.
+ */
+
+:root {
+  --ground: #F7F6F1;
+  --card: #FFFFFF;
+  --fill: #F0EEE6;
+  --text: #1D2B24;
+  --quiet: #586A60;
+  --faint: #7F8C83;
+  --key: #3F6354;
+  --on-key: #FFFFFF;
+  --key-soft: #E6EEE9;
+  --line: #E0DDD1;
+  --line-strong: #C6C2B2;
+  --caution: #B8613E;
+  --caution-ink: #96462A;
+  --caution-soft: #F9ECE4;
+  --danger-bg: #96462A;
+  --danger-on: #FFF8F4;
+  --mid-soft: #F2E8CF;
+  --mid-ink: #6F541B;
+  --band-mid: #A07A2C;
+  --sev1-bg: #EFE3C6;
+  --sev1-ink: #64490F;
+  --sev2-bg: #F2C6AE;
+  --sev2-ink: #76351A;
+  --sev3-bg: #A34E2A;
+  --sev3-on: #FFFFFF;
+  --shadow: 0 8px 28px rgb(29 43 36 / .16);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #121815;
+    --card: #1A211D;
+    --fill: #232C26;
+    --text: #EDEFEA;
+    --quiet: #A9B5AC;
+    --faint: #7C8A80;
+    --key: #9CC3AC;
+    --on-key: #10190F;
+    --key-soft: #24322A;
+    --line: #2C352F;
+    --line-strong: #3E4A42;
+    --caution: #E09B7B;
+    --caution-ink: #F2BFA6;
+    --caution-soft: #2E221B;
+    --danger-bg: #E09B7B;
+    --danger-on: #1B120D;
+    --mid-soft: #2E2718;
+    --mid-ink: #E5CB93;
+    --band-mid: #D8B878;
+    --sev1-bg: #3A3220;
+    --sev1-ink: #EBD6A8;
+    --sev2-bg: #4A2C1E;
+    --sev2-ink: #F5C8AE;
+    --sev3-bg: #BE6A44;
+    --sev3-on: #14100C;
+    --shadow: 0 8px 28px rgb(0 0 0 / .55);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; }
+button { font: inherit; color: inherit; }
+a { color: var(--key); }
+
+:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--key); color: var(--on-key);
+  padding: 10px 14px; border-radius: 0 0 12px 0; z-index: 90;
+}
+.skip:focus { left: 0; }
+
+/* ---------- 지면 ---------- */
+.shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px calc(104px + env(safe-area-inset-bottom));
+}
+
+.topbar { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; min-width: 0; }
+
+h1 {
+  font-family: "Hahmlet", "Nanum Myeongjo", "Apple Myungjo", Georgia, serif;
+  font-size: 26px;
+  line-height: 1.24;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.brand-sub { color: var(--quiet); font-size: 13px; margin-top: 3px; }
+
+.progress { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.prog-meta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--quiet); }
+.prog-track { height: 4px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.prog-fill { height: 100%; width: 20%; border-radius: 999px; background: var(--key); transition: width .2s ease-out; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+
+/* 단계 이동 */
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.step-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 52px; padding: 7px 2px;
+  background: var(--fill); color: var(--quiet);
+  border: 0; border-radius: 12px;
+  cursor: pointer; min-width: 0;
+  transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out;
+}
+.step-btn:active { transform: scale(.97); }
+.step-num { font-family: "Hahmlet", "Nanum Myeongjo", "Apple Myungjo", Georgia, serif; font-size: 11px; line-height: 1.2; opacity: .8; }
+.step-label { font-size: 11.5px; line-height: 1.2; font-weight: 600; white-space: nowrap; }
+.step-btn[aria-current="step"] { background: var(--key); color: var(--on-key); }
+.step-btn[aria-current="step"] .step-num { opacity: .85; }
+
+/* ---------- 단계 공통 ---------- */
+.step { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.step-head { display: flex; flex-direction: column; gap: 3px; }
+.step-no { font-size: 11.5px; color: var(--quiet); letter-spacing: .02em; }
+.step-head h2 {
+  font-family: "Hahmlet", "Nanum Myeongjo", "Apple Myungjo", Georgia, serif;
+  font-size: 21px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.step-sub { font-size: 13px; color: var(--quiet); margin-top: 2px; }
+
+.disclaimer {
+  font-size: 12.5px; line-height: 1.55; color: var(--quiet);
+  background: var(--fill); border-radius: 12px; padding: 12px 14px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 14px;
+  min-width: 0;
+}
+.card-title { font-size: 13px; font-weight: 700; color: var(--quiet); letter-spacing: .01em; }
+
+.quiet { color: var(--quiet); font-size: 13px; }
+.small { font-size: 12px; }
+
+/* ---------- 입력 ---------- */
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field-label { font-size: 13.5px; font-weight: 600; }
+.opt { font-weight: 400; color: var(--quiet); font-size: 12px; margin-left: 4px; }
+
+.input, .textarea {
+  width: 100%; min-height: 48px;
+  background: var(--fill); color: var(--text);
+  border: 0; border-radius: 12px;
+  padding: 12px 14px; font-size: 15px; font-family: inherit; line-height: 1.5;
+}
+.textarea { min-height: 88px; resize: vertical; }
+.input::placeholder, .textarea::placeholder { color: var(--faint); }
+.input:focus, .textarea:focus { outline: 2px solid var(--key); outline-offset: 1px; }
+
+/* 이름 옆 휴대폰 뒷자리 4자리 */
+.name-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.phone-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.input-phone {
+  flex: 0 0 116px; width: 116px; padding-left: 8px; padding-right: 8px;
+  text-align: center; font-weight: 700; letter-spacing: .08em;
+}
+.input-phone::placeholder { font-weight: 500; letter-spacing: 0; }
+.field-hint { flex: 1 1 auto; min-width: 0; font-size: 12px; line-height: 1.45; color: var(--quiet); word-break: keep-all; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.chips-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.chips-5 .chip { justify-content: center; padding: 0 4px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 14px;
+  background: var(--fill); color: var(--text);
+  border: 0; border-radius: 999px;
+  font-size: 13.5px; cursor: pointer;
+  transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out;
+}
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); font-weight: 600; }
+.chip .chip-sub { font-size: 11.5px; opacity: .8; }
+
+.choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.choice {
+  display: flex; flex-direction: column; gap: 3px; align-items: flex-start; text-align: left;
+  padding: 14px; border: 0; border-radius: 14px;
+  background: var(--fill); color: var(--text);
+  cursor: pointer; min-width: 0;
+  transition: transform .12s ease-out, background .15s ease-out, box-shadow .15s ease-out;
+}
+.choice:active { transform: scale(.99); }
+.choice-t { font-size: 14.5px; font-weight: 700; }
+.choice-s { font-size: 12.5px; color: var(--quiet); }
+.choice[aria-checked="true"] { background: var(--key-soft); box-shadow: inset 0 0 0 1.5px var(--key); }
+.choice[aria-checked="true"] .choice-s { color: var(--text); }
+
+/* 스위치 */
+.switch-list { display: flex; flex-direction: column; gap: 8px; }
+.switch-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--fill); border-radius: 14px; padding: 12px 14px; min-height: 56px;
+}
+.switch-txt { min-width: 0; }
+.switch-t { font-size: 14px; font-weight: 600; }
+.switch-s { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.switch {
+  position: relative; flex: 0 0 auto;
+  width: 56px; height: 44px; padding: 0; border: 0; background: transparent;
+  cursor: pointer;
+}
+.switch::before {
+  content: ''; position: absolute; left: 2px; top: 6px;
+  width: 52px; height: 32px; border-radius: 999px;
+  background: #B7B3A2;
+  transition: background .15s ease-out;
+}
+.switch span {
+  position: absolute; left: 5px; top: 9px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--card);
+  transition: transform .16s ease-out, background .16s ease-out;
+}
+.switch[aria-checked="true"]::before { background: var(--key); }
+.switch[aria-checked="true"] span { transform: translateX(20px); background: var(--on-key); }
+
+/* 슬라이더 */
+.slider-block { display: flex; flex-direction: column; gap: 6px; }
+.slider-row { display: flex; align-items: center; gap: 14px; }
+.range {
+  flex: 1 1 auto; min-width: 0; height: 36px;
+  -webkit-appearance: none; appearance: none;
+  background: transparent; cursor: pointer; margin: 0;
+}
+.range::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 999px;
+  background: linear-gradient(to right, var(--key) var(--pct, 50%), var(--line-strong) var(--pct, 50%));
+}
+.range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--line-strong); }
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 28px; height: 28px; margin-top: -11px;
+  border-radius: 50%; background: var(--key);
+  box-shadow: 0 0 0 4px var(--card);
+}
+.range::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--key); }
+.range:focus { outline: none; }
+.range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--card), 0 0 0 7px var(--key); }
+.mood-out { font-family: "Hahmlet", "Nanum Myeongjo", "Apple Myungjo", Georgia, serif; font-size: 30px; line-height: 1; font-weight: 700; min-width: 52px; text-align: right; }
+.mood-out small { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 12px; font-weight: 500; color: var(--quiet); margin-left: 2px; }
+.slider-scale { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--quiet); }
+
+/* ---------- 증상 문항 ---------- */
+.meter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.meter { font-size: 12.5px; color: var(--quiet); }
+.meter b { color: var(--text); font-weight: 700; }
+
+.sys { padding: 0; overflow: hidden; }
+.sys-head {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; min-height: 58px; padding: 14px 16px;
+  background: transparent; border: 0; text-align: left; cursor: pointer;
+}
+.sys-name { flex: 1 1 auto; font-size: 15px; font-weight: 700; min-width: 0; }
+.badge {
+  flex: 0 0 auto; font-size: 11.5px; font-weight: 600; color: var(--quiet);
+  background: var(--fill); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+}
+.badge.is-full { background: var(--key-soft); color: var(--key); }
+.chev {
+  flex: 0 0 auto; width: 9px; height: 9px; margin-right: 3px;
+  border-right: 1.6px solid var(--quiet); border-bottom: 1.6px solid var(--quiet);
+  transform: rotate(45deg); transition: transform .16s ease-out;
+}
+.sys-head[aria-expanded="true"] .chev { transform: rotate(-135deg); }
+
+.sys-body { display: flex; flex-direction: column; gap: 14px; padding: 0 16px 16px; }
+
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.item { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.item-label { font-size: 14px; line-height: 1.4; }
+.item-hint { display: block; font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.45; }
+
+.scale { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.scale-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sc {
+  min-height: 44px; min-width: 0; padding: 6px 3px;
+  background: var(--fill); color: var(--quiet);
+  border: 0; border-radius: 10px;
+  font-size: 12.5px; line-height: 1.2; cursor: pointer;
+  transition: transform .12s ease-out, background .15s ease-out, color .15s ease-out;
+}
+.sc:active { transform: scale(.97); }
+.sc[aria-pressed="true"] { background: var(--key); color: var(--on-key); font-weight: 700; }
+.scale[data-scale="sym"] .sc[data-v="1"][aria-pressed="true"] { background: var(--sev1-bg); color: var(--sev1-ink); }
+.scale[data-scale="sym"] .sc[data-v="2"][aria-pressed="true"] { background: var(--sev2-bg); color: var(--sev2-ink); }
+.scale[data-scale="sym"] .sc[data-v="3"][aria-pressed="true"] { background: var(--sev3-bg); color: var(--sev3-on); }
+
+.all-none {
+  align-self: flex-start; min-height: 44px; padding: 0 14px;
+  background: var(--fill); color: var(--key);
+  border: 0; border-radius: 999px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.all-none:active { transform: scale(.97); }
+
+/* ---------- 리포트 ---------- */
+.hero { gap: 6px; }
+.hero-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; min-width: 0; }
+.hero-who-k { font-size: 12px; font-weight: 600; color: var(--quiet); }
+.hero-who-v { font-size: 15px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.hero-who.is-empty .hero-who-v { font-weight: 500; color: var(--quiet); }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hero-label { font-size: 13px; font-weight: 600; color: var(--quiet); }
+.hero-score { font-family: "Hahmlet", "Nanum Myeongjo", "Apple Myungjo", Georgia, serif; font-size: 46px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+.hero-of { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 15px; font-weight: 500; color: var(--quiet); margin-left: 6px; }
+.hero-meta { font-size: 13px; margin-top: 2px; }
+.hero-mode { font-size: 12px; color: var(--quiet); margin-top: 4px; }
+
+.tag { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.tag-low { background: var(--key-soft); color: var(--key); }
+.tag-mid { background: var(--mid-soft); color: var(--mid-ink); }
+.tag-high { background: var(--caution-soft); color: var(--caution-ink); }
+
+.alerts { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.alert { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--caution-soft); }
+.alert-dot { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--caution); }
+.alert-t { font-size: 13.5px; font-weight: 700; color: var(--caution-ink); }
+.alert-d { font-size: 12.5px; margin-top: 2px; }
+
+.top3 { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.top-item { display: flex; gap: 12px; min-width: 0; }
+.rank { flex: 0 0 auto; width: 22px; font-family: "Hahmlet", "Nanum Myeongjo", "Apple Myungjo", Georgia, serif; font-size: 21px; line-height: 1.1; font-weight: 700; color: var(--key); }
+.top-body { min-width: 0; }
+.top-name { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; font-weight: 700; }
+.top-score { font-weight: 600; color: var(--quiet); }
+.top-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.symtag { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; background: var(--fill); }
+
+.report-grid { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.radar-fig { display: flex; justify-content: center; min-width: 0; }
+.radar-fig svg { width: 100%; max-width: 380px; height: auto; display: block; }
+.radar-ring { fill: none; stroke: var(--line); stroke-width: 1; }
+.radar-axis { stroke: var(--line); stroke-width: 1; }
+.radar-poly { fill: var(--key-soft); stroke: var(--key); stroke-width: 2; stroke-linejoin: round; }
+.radar-dot { fill: var(--key); }
+.radar-label { fill: var(--quiet); font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 14px; }
+
+.bars { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.bar-row { min-width: 0; }
+.bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13.5px; }
+.bar-name { min-width: 0; }
+.bar-val { font-weight: 700; white-space: nowrap; }
+.bar-val small { font-size: 11px; font-weight: 500; color: var(--quiet); margin-left: 5px; }
+.bar-track { height: 8px; margin-top: 5px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--key); }
+.bar-fill.is-mid { background: var(--band-mid); }
+.bar-fill.is-high { background: var(--caution); }
+
+.famlist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.fam-head { font-size: 13.5px; font-weight: 700; }
+.fam-lv { font-size: 12px; font-weight: 500; color: var(--quiet); margin-left: 8px; }
+.fam-note { font-size: 12.5px; color: var(--quiet); margin-top: 3px; }
+
+.base-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.base-chip {
+  min-height: 44px; padding: 0 12px;
+  background: var(--fill); color: var(--text);
+  border: 0; border-radius: 999px;
+  font-size: 12.5px; cursor: pointer;
+}
+.base-chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); font-weight: 600; }
+
+.dlist { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.drow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: baseline; font-size: 13.5px; }
+.dname { min-width: 0; }
+.dvals { color: var(--quiet); white-space: nowrap; }
+.dvals b { color: var(--text); }
+.ddelta { min-width: 48px; text-align: right; font-weight: 700; white-space: nowrap; }
+.ddelta.up { color: var(--caution-ink); }
+.ddelta.down { color: var(--key); }
+.ddelta.flat { color: var(--quiet); }
+
+.reclist { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.rec { min-width: 0; }
+.rec-top { display: flex; align-items: flex-start; gap: 10px; }
+.rec-pick span { display: block; }
+.rec-pick {
+  flex: 1 1 auto; min-width: 0; min-height: 44px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  background: transparent; border: 0; text-align: left; cursor: pointer;
+}
+.rec-mode { font-size: 13.5px; font-weight: 700; }
+.rec-at { font-size: 12px; color: var(--quiet); }
+.rec-total { flex: 0 0 auto; font-family: "Hahmlet", "Nanum Myeongjo", "Apple Myungjo", Georgia, serif; font-size: 20px; font-weight: 700; }
+.rec-who { font-size: 13px; font-weight: 700; margin-top: 4px; overflow-wrap: anywhere; }
+.rec-sys { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.rec-foot { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.rec-tag { font-size: 11px; font-weight: 700; color: var(--key); background: var(--key-soft); padding: 2px 8px; border-radius: 999px; }
+.rec-tag.rec-same { background: var(--fill); color: var(--quiet); }
+.btn-mini {
+  min-height: 44px; padding: 0 12px;
+  background: transparent; color: var(--quiet);
+  border: 0; border-radius: 10px; font-size: 12.5px; cursor: pointer;
+}
+.del-confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--caution-soft); border-radius: 12px; padding: 10px 12px; }
+.del-confirm p { flex: 1 1 100%; font-size: 12.5px; color: var(--caution-ink); font-weight: 600; }
+
+.actions-card { gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 48px; padding: 0 16px;
+  background: var(--fill); color: var(--text);
+  border: 0; border-radius: 12px;
+  font-size: 14.5px; font-weight: 600;
+  cursor: pointer; min-width: 0;
+  transition: transform .12s ease-out, background .15s ease-out;
+}
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--key); color: var(--on-key); }
+.btn-danger { background: var(--danger-bg); color: var(--danger-on); }
+.btn-quiet { background: transparent; color: var(--quiet); min-height: 44px; font-size: 13px; }
+.btn-wide { width: 100%; }
+.act-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+
+.sum-box { min-width: 0; }
+.sum-box summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 44px; font-size: 13px; font-weight: 600; color: var(--key);
+  cursor: pointer; list-style: none;
+}
+.sum-box summary::-webkit-details-marker { display: none; }
+.sum-box[open] summary .chev { transform: rotate(-135deg); }
+.sum-text {
+  white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+  max-height: 360px; overflow: auto;
+  margin: 6px 0 6px; padding: 12px 14px;
+  background: var(--fill); border-radius: 12px;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 12.5px; line-height: 1.6; color: var(--text);
+  user-select: text; -webkit-user-select: text;
+}
+.reset-confirm { display: flex; flex-direction: column; gap: 10px; background: var(--caution-soft); border-radius: 12px; padding: 12px 14px; }
+.reset-confirm p { font-size: 13px; font-weight: 600; color: var(--caution-ink); }
+
+.pagefoot { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; font-size: 11.5px; line-height: 1.6; color: var(--quiet); }
+.foot-quiet { color: var(--quiet); opacity: .85; }
+
+/* ---------- 하단 이동 바 ---------- */
+.actionbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--ground);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.actionbar-in { max-width: 1120px; margin: 0 auto; display: flex; gap: 8px; }
+.actionbar .btn { flex: 1 1 auto; min-height: 50px; }
+#btn-prev { flex: 0 0 92px; }
+#btn-prev:disabled { opacity: .45; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 8px);
+  max-width: calc(100% - 32px);
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--text); color: var(--ground);
+  font-size: 13.5px; font-weight: 600; text-align: center;
+  opacity: 0; pointer-events: none; z-index: 40;
+  box-shadow: var(--shadow);
+  transition: opacity .18s ease-out, transform .18s ease-out;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width: 760px) {
+  .report-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .choices { grid-template-columns: 1fr 1fr; }
+  .name-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+}
+
+@media (min-width: 960px) {
+  .shell { padding: 32px 28px 64px; }
+  .topbar { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 22px; }
+  h1 { font-size: 30px; }
+  .progress { width: 320px; margin-bottom: 6px; }
+  .layout { grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 2px; position: sticky; top: 24px; }
+  .step-btn { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 12px 14px; min-height: 48px; text-align: left; background: transparent; }
+  .step-btn:hover { background: var(--fill); }
+  .step-btn[aria-current="step"]:hover { background: var(--key); }
+  .step-num { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 12px; }
+  .step-label { font-size: 14px; }
+  .card { padding: 20px; }
+  .actionbar { padding: 12px 28px calc(12px + env(safe-area-inset-bottom)); }
+  .actionbar-in { justify-content: flex-end; }
+  .actionbar .btn { flex: 0 0 auto; min-width: 150px; }
+  #btn-prev { flex: 0 0 auto; min-width: 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">문진 내용으로 바로가기</a>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>버섯차 사전 문진</h1>
+      <p class="brand-sub">진경바이오 · 음용 전 컨디션과 가족력을 정리합니다</p>
+    </div>
+    <div class="progress">
+      <div class="prog-meta">
+        <span id="pg-label">기본 정보</span>
+        <span id="pg-count">1 / 5</span>
+      </div>
+      <div class="prog-track" role="progressbar" aria-labelledby="pg-label" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="pg-bar">
+        <div class="prog-fill" id="pg-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="steps" id="stepnav" aria-label="문진 단계"></nav>
+    <main id="main" tabindex="-1">
+      <section class="step" id="step-1" aria-label="1단계 기본 정보"></section>
+      <section class="step" id="step-2" aria-label="2단계 계통별 현재 증상" hidden></section>
+      <section class="step" id="step-3" aria-label="3단계 유전·가족력" hidden></section>
+      <section class="step" id="step-4" aria-label="4단계 복용·안전·생활습관" hidden></section>
+      <section class="step" id="step-5" aria-label="5단계 결과 리포트" hidden></section>
+    </main>
+  </div>
+
+  <footer class="pagefoot">
+    <p>이 문진표는 의료 진단이 아니며, 버섯차 음용 전 현재 컨디션과 가족력을 꼼꼼히 정리하고 음용 전후 변화를 비교하기 위한 사전 체크용입니다.</p>
+    <p class="foot-quiet">응답과 저장한 기록은 이 파일을 연 기기의 브라우저에만 저장됩니다.</p>
+  </footer>
+</div>
+
+<div class="actionbar" id="actionbar">
+  <div class="actionbar-in">
+    <button class="btn" id="btn-prev" type="button">이전</button>
+    <button class="btn btn-primary" id="btn-next" type="button">다음</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:24px">이 문진표는 자바스크립트가 필요합니다.</p></noscript>
+<script>
+/* 진경바이오 버섯차 사전 문진 — 문항 정의
+ * 점수는 모두 '음용 전 컨디션 기록'용입니다. 의료 진단·처방과 무관합니다.
+ */
+window.JKQ = {
+  steps: [
+    { name: '기본 정보', short: '기본' },
+    { name: '계통별 현재 증상', short: '계통' },
+    { name: '유전·가족력', short: '가족력' },
+    { name: '복용·안전·생활습관', short: '복용·안전' },
+    { name: '결과 리포트', short: '리포트' }
+  ],
+
+  ages: [
+    { v: '20', t: '20대' }, { v: '30', t: '30대' }, { v: '40', t: '40대' },
+    { v: '50', t: '50대' }, { v: '60', t: '60대' }, { v: '70', t: '70대 이상' }
+  ],
+  genders: [{ v: 'female', t: '여성' }, { v: 'male', t: '남성' }],
+  modes: [
+    { v: 'pre', t: '음용 전 사전 문진', s: '지금 상태를 기준선으로 저장합니다' },
+    { v: 'post', t: '음용 후 재체크', s: '음용 뒤 다시 기록해 기준선과 변화를 비교합니다' }
+  ],
+  postPoints: [
+    { v: 'p1', t: '1포 음용 후' }, { v: 'p3', t: '3일 후' },
+    { v: 'p30', t: '1개월 후' }, { v: 'etc', t: '기타' }
+  ],
+
+  symScale: [{ v: 0, t: '없음' }, { v: 1, t: '가끔' }, { v: 2, t: '자주' }, { v: 3, t: '심함' }],
+  symHint: '지난 2주를 떠올리며, 해당 없으면 ‘없음’을 눌러 주세요.',
+
+  systems: [
+    {
+      id: 'nerve', name: '신경·수면계', short: '신경·수면',
+      items: [
+        { id: 'headache', t: '두통·편두통' },
+        { id: 'dizzy', t: '어지럼증' },
+        { id: 'numb', t: '손발 저림' },
+        { id: 'fatigue', t: '만성 피로·무기력' },
+        { id: 'focus', t: '집중력·기억력 저하' },
+        { id: 'insomnia', t: '불면·수면 질 저하' },
+        { id: 'anxiety', t: '신경 예민·불안감' }
+      ]
+    },
+    {
+      id: 'resp', name: '호흡·순환계', short: '호흡·순환',
+      items: [
+        { id: 'cough', t: '잦은 기침·가래' },
+        { id: 'rhinitis', t: '비염·코막힘' },
+        { id: 'breath', t: '숨참·호흡 불편' },
+        { id: 'palp', t: '가슴 두근거림' },
+        { id: 'coldhand', t: '손발 차가움(수족냉증)' },
+        { id: 'bp', t: '혈압 변동·부종', hint: '혈압약 복용 여부는 4단계에서 함께 적습니다' },
+        { id: 'bruise', t: '쉽게 멍듦' }
+      ]
+    },
+    {
+      id: 'digest', name: '소화·대사계', short: '소화·대사',
+      items: [
+        { id: 'heartburn', t: '속쓰림·위염' },
+        { id: 'indigest', t: '소화불량·더부룩함' },
+        { id: 'bowel', t: '복통·설사·변비' },
+        { id: 'drowsy', t: '식후 졸림·혈당 스파이크감', hint: '식후 1~2시간 강하게 졸리는 경우' },
+        { id: 'weight', t: '체중 급변' },
+        { id: 'liver', t: '간 피로감·잦은 음주' }
+      ]
+    },
+    {
+      id: 'immune', name: '면역·염증계', short: '면역·염증',
+      items: [
+        { id: 'colds', t: '잦은 감기·구내염' },
+        { id: 'allergy', t: '알레르기·피부 발진·가려움' },
+        { id: 'joint', t: '관절·근육 뻣뻣함·통증' },
+        { id: 'heal', t: '상처 회복 지연·만성 염증감' },
+        { id: 'fever', t: '미열·림프절 붓기' }
+      ]
+    },
+    {
+      id: 'hormone', name: '호르몬·내분비계', short: '호르몬',
+      items: [
+        { id: 'thyroid', t: '갑상선 관련 불편', hint: '피로·추위/더위 민감·체중 변화' },
+        { id: 'flush', t: '열감·식은땀' },
+        { id: 'dryness', t: '피부·모발 건조·탈모' },
+        { id: 'moodswing', t: '급격한 감정 기복' }
+      ]
+    },
+    {
+      id: 'female', name: '여성 건강', short: '여성 건강', femaleOnly: true,
+      items: [
+        { id: 'menstrual', t: '생리통 강도' },
+        { id: 'pms', t: '생리전증후군(PMS)', hint: '붓기·예민함·유방통' },
+        { id: 'cycle', t: '생리 주기 불규칙' },
+        { id: 'yzone', t: '냉·질염 등 Y존 불편' },
+        { id: 'meno', t: '폐경·갱년기 불편' }
+      ]
+    },
+    {
+      id: 'musculo', name: '근골격·비뇨·기타', short: '근골격·기타',
+      items: [
+        { id: 'stiff', t: '목·어깨·허리 결림' },
+        { id: 'urine', t: '야간뇨·빈뇨' },
+        { id: 'eye', t: '눈 피로·건조' },
+        { id: 'tinnitus', t: '귀울림(이명)' }
+      ]
+    }
+  ],
+
+  famLevels: [{ v: 0, t: '없음' }, { v: 1, t: '직계 1명' }, { v: 2, t: '2명 이상·조기' }],
+  family: [
+    { id: 'hypertension', t: '고혈압' },
+    { id: 'diabetes', t: '당뇨병' },
+    { id: 'cardio', t: '심혈관 질환', hint: '협심증·심근경색·뇌졸중' },
+    { id: 'cancer', t: '암 이력' },
+    { id: 'thyroid', t: '갑상선·자가면역 질환' },
+    { id: 'allergy', t: '알레르기·아토피·천식' },
+    { id: 'organ', t: '간·신장 질환' },
+    { id: 'gyn', t: '부인과 질환', hint: '자궁근종·난소 등' },
+    { id: 'bone', t: '골다공증·관절염' },
+    { id: 'dementia', t: '치매·신경퇴행 질환' }
+  ],
+
+  meds: [
+    { id: 'bp', t: '혈압약' },
+    { id: 'dm', t: '당뇨약' },
+    { id: 'anticoag', t: '항응고제·아스피린' },
+    { id: 'immune', t: '면역억제제' },
+    { id: 'hormone', t: '갑상선·호르몬제' },
+    { id: 'pain', t: '진통제·소염제' },
+    { id: 'other', t: '기타' }
+  ],
+
+  safety: [
+    { id: 'allergy', t: '버섯·식품 알레르기', d: '성분표의 버섯 종류를 먼저 확인합니다' },
+    { id: 'pregnant', t: '임신·수유 중(또는 계획)', d: '음용 전 전문가 상담을 권장합니다' },
+    { id: 'surgery', t: '수술 예정(2주 이내)', d: '음용 시기를 주치의와 상의합니다' },
+    { id: 'organ', t: '신장·간 질환 진단 이력', d: '음용 전 전문가 확인을 권장합니다' }
+  ],
+
+  lifestyle: [
+    {
+      id: 'sleep', t: '평균 수면시간',
+      opts: [{ v: 'lt5', t: '5시간 미만' }, { v: '5_6', t: '5~6시간' }, { v: '6_7', t: '6~7시간' }, { v: '7_8', t: '7~8시간' }, { v: 'gt8', t: '8시간 이상' }]
+    },
+    {
+      id: 'water', t: '하루 수분 섭취',
+      opts: [{ v: 'lt1', t: '1L 미만' }, { v: '1_1_5', t: '1~1.5L' }, { v: '1_5_2', t: '1.5~2L' }, { v: 'gt2', t: '2L 이상' }]
+    },
+    {
+      id: 'caffeine', t: '카페인(커피·차)',
+      opts: [{ v: 'none', t: '거의 없음' }, { v: '1', t: '하루 1잔' }, { v: '2_3', t: '하루 2~3잔' }, { v: '4', t: '하루 4잔 이상' }]
+    },
+    {
+      id: 'alcohol', t: '음주 빈도',
+      opts: [{ v: 'none', t: '마시지 않음' }, { v: 'm1', t: '월 1~2회' }, { v: 'w1', t: '주 1~2회' }, { v: 'w3', t: '주 3회 이상' }]
+    },
+    {
+      id: 'smoke', t: '흡연',
+      opts: [{ v: 'never', t: '비흡연' }, { v: 'past', t: '과거 흡연' }, { v: 'now', t: '현재 흡연' }]
+    },
+    {
+      id: 'exercise', t: '주간 운동 빈도',
+      opts: [{ v: 'none', t: '거의 안 함' }, { v: '1_2', t: '주 1~2회' }, { v: '3_4', t: '주 3~4회' }, { v: '5', t: '주 5회 이상' }]
+    }
+  ],
+
+  /* 가족력 → 장기 관리 유의 포인트 (진단이 아닌 기록·확인 안내) */
+  familyNotes: {
+    hypertension: '혈압 변동·부종 항목과 함께, 짠 음식과 카페인 양을 기록해 두세요.',
+    diabetes: '식후 졸림·체중 변화를 함께 기록하고, 공복 혈당 검진 주기를 확인하세요.',
+    cardio: '가슴 두근거림·숨참이 있을 때는 음용 전 전문가 확인을 권장합니다.',
+    cancer: '가족력의 암 종류와 발병 연령을 상담 때 함께 전달하세요.',
+    thyroid: '피로·추위/더위 민감·체중 변화를 2주 단위로 비교해 보세요.',
+    allergy: '제품 성분표의 버섯 종류와 가족 알레르기 이력을 먼저 대조하세요.',
+    organ: '신장·간 질환 이력은 전문가 확인 뒤 음용을 시작하세요.',
+    gyn: '생리 주기와 통증 강도를 날짜와 함께 적어 두면 변화 비교에 좋습니다.',
+    bone: '관절 통증과 체중 부하 운동 빈도를 함께 기록하세요.',
+    dementia: '수면·집중력 변화를 가족과 함께 관찰해 기록하세요.'
+  }
+};
+</script>
+<script>
+/* 버섯차 사전 문진 — 화면과 저장
+ * 문항 정의는 questions.js. 모든 계산은 입력값 그대로의 합산이며 의료적 판단이 아니다.
+ */
+(function () {
+  'use strict';
+
+  var Q = window.JKQ;
+  var P = 'jkIntake.';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDT(d) { return (d.getMonth() + 1) + '/' + d.getDate() + ' (' + WD[d.getDay()] + ') ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function fmtFull(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function labelOf(list, v) {
+    for (var i = 0; i < list.length; i++) if (String(list[i].v) === String(v)) return list[i].t;
+    return '';
+  }
+  /* 받침에 맞는 조사: josa('여성 건강','가/이') → '여성 건강이' */
+  function josa(word, pair) {
+    var w = String(word || '');
+    if (!w) return w;
+    var code = w.charCodeAt(w.length - 1);
+    var parts = pair.split('/');
+    if (code < 0xAC00 || code > 0xD7A3) return w + parts[0];
+    var hasJong = (code - 0xAC00) % 28 !== 0;
+    return w + (hasJong ? parts[1] : parts[0]);
+  }
+
+  /* ---------- 저장 ---------- */
+  function store(path, v) {
+    try {
+      if (v === null || v === undefined || v === '' || v === false) localStorage.removeItem(P + path);
+      else if (v === true) localStorage.setItem(P + path, '1');
+      else localStorage.setItem(P + path, String(v));
+    } catch (e) { /* 저장할 수 없으면 화면만 유지 */ }
+  }
+  function readRaw(path) {
+    try { return localStorage.getItem(P + path); } catch (e) { return null; }
+  }
+  function readNum(path) {
+    var v = readRaw(path);
+    if (v === null || v === '') return null;
+    var n = Number(v);
+    return isNaN(n) ? null : n;
+  }
+  function readBool(path) { return readRaw(path) === '1'; }
+
+  function getVal(path) {
+    var parts = path.split('.');
+    var o = S;
+    for (var i = 0; i < parts.length - 1; i++) {
+      o = o[parts[i]];
+      if (o == null) return null;
+    }
+    var val = o[parts[parts.length - 1]];
+    return val === undefined ? null : val;
+  }
+  function setVal(path, val) {
+    var parts = path.split('.');
+    var o = S;
+    for (var i = 0; i < parts.length - 1; i++) {
+      if (o[parts[i]] == null) o[parts[i]] = {};
+      o = o[parts[i]];
+    }
+    o[parts[parts.length - 1]] = (val === '' || val == null) ? null : val;
+    store(path, val);
+  }
+
+  /* ---------- 상태 ---------- */
+  var S = {
+    step: 1,
+    basic: {
+      name: readRaw('basic.name') || '',
+      age: readRaw('basic.age') || '',
+      gender: readRaw('basic.gender') || '',
+      female: readRaw('basic.female') === '1' ? true : (readRaw('basic.female') === '' ? false : null),
+      phoneLast4: phoneDigits(readRaw('basic.phoneLast4') || ''),
+      mood: readNum('basic.mood'),
+      mode: readRaw('basic.mode') || 'pre',
+      point: readRaw('basic.point') || ''
+    },
+    sym: {},
+    fam: {},
+    famNote: { cancer: readRaw('famNote.cancer') || '', other: readRaw('famNote.other') || '' },
+    med: {},
+    medOther: readRaw('medOther') || '',
+    safe: {},
+    safeNote: readRaw('safeNote') || '',
+    life: { stress: readNum('life.stress') },
+    goal: readRaw('goal') || ''
+  };
+  Q.systems.forEach(function (sys) {
+    sys.items.forEach(function (it) {
+      var v = readNum('sym.' + it.id);
+      if (v != null) S.sym[it.id] = v;
+    });
+  });
+  Q.family.forEach(function (f) {
+    var v = readNum('fam.' + f.id);
+    if (v != null) S.fam[f.id] = v;
+  });
+  Q.meds.forEach(function (m) { if (readBool('med.' + m.id)) S.med[m.id] = true; });
+  Q.safety.forEach(function (s) { if (readBool('safe.' + s.id)) S.safe[s.id] = true; });
+  Q.lifestyle.forEach(function (l) { S.life[l.id] = readRaw('life.' + l.id) || ''; });
+
+  var openSys = { nerve: true };
+  var pendingDel = null;
+  var resetOpen = false;
+  var toastTimer = null;
+
+  function femaleOn() { return S.basic.female === true; }
+  function moodVal() { return S.basic.mood == null ? 5 : S.basic.mood; }
+
+  /* 동명이인 구분용 식별자: 이름 · 휴대폰 뒷자리 4자리 */
+  function phoneDigits(v) { return String(v == null ? '' : v).replace(/\D/g, '').slice(0, 4); }
+  function whoText(name, last4) {
+    var n = String(name == null ? '' : name).trim();
+    var p = phoneDigits(last4);
+    if (n && p) return n + ' · ' + p;
+    if (n) return n;
+    if (p) return '뒷자리 ' + p;
+    return '';
+  }
+  function personLabel() { return whoText(S.basic.name, S.basic.phoneLast4); }
+  function snapWho(s) {
+    var b = (s && s.basic) || {};
+    return whoText(b.name, b.phoneLast4);
+  }
+
+  /* ---------- 공통 조각 ---------- */
+  function chip(k, v, t, on) {
+    return '<button type="button" class="chip" data-set="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t) + '</button>';
+  }
+  function scaleBtn(k, v, t, on) {
+    return '<button type="button" class="sc" data-set="' + k + '" data-v="' + v + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t) + '</button>';
+  }
+  function choiceCard(k, v, t, s, on) {
+    return '<button type="button" class="choice" role="radio" data-set="' + k + '" data-v="' + v + '" aria-checked="' + (on ? 'true' : 'false') + '">'
+      + '<span class="choice-t">' + esc(t) + '</span><span class="choice-s">' + esc(s) + '</span></button>';
+  }
+  function switchRow(k, t, s, on) {
+    return '<div class="switch-row"><div class="switch-txt"><p class="switch-t">' + esc(t) + '</p><p class="switch-s">' + esc(s) + '</p></div>'
+      + '<button class="switch" type="button" role="switch" data-set="' + k + '" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(t) + '"><span></span></button></div>';
+  }
+
+  /* ---------- 1단계 ---------- */
+  function renderStep1() {
+    var b = S.basic;
+    var mood = moodVal();
+    var el = $('#step-1');
+    el.innerHTML = ''
+      + '<div class="step-head"><p class="step-no">1 / 5</p><h2>기본 정보</h2>'
+      + '<p class="step-sub">누가, 어떤 상태로 시작하는지 먼저 적어 둡니다. 이름은 비워 두어도 됩니다.</p></div>'
+      + '<p class="disclaimer">이 문진표는 의료 진단이 아니며, 버섯차 음용 전 현재 컨디션과 가족력을 꼼꼼히 정리하고 음용 전후 변화를 비교하기 위한 사전 체크용입니다.</p>'
+      + '<section class="card"><h3 class="card-title">나에 대해</h3>'
+      + '<div class="name-grid">'
+      + '<div class="field"><label class="field-label" for="f-name">이름 · 호칭 <span class="opt">선택</span></label>'
+      + '<input class="input" id="f-name" type="text" data-text="basic.name" value="' + esc(b.name) + '" placeholder="예: 김지연 님" autocomplete="off"></div>'
+      + '<div class="field"><label class="field-label" for="f-phone">휴대폰 뒷자리 4자리 <span class="opt">선택</span></label>'
+      + '<div class="phone-row"><input class="input input-phone" id="f-phone" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off" data-text="basic.phoneLast4" data-digits="1" value="' + esc(phoneDigits(b.phoneLast4)) + '" placeholder="예: 3877" aria-describedby="f-phone-hint">'
+      + '<p class="field-hint" id="f-phone-hint">동명이인 구분용 · 전체 번호 대신 뒷자리만 입력해요</p></div></div>'
+      + '</div>'
+      + '<div class="field"><p class="field-label" id="lb-age">연령대</p>'
+      + '<div class="chips" data-group="single" role="group" aria-labelledby="lb-age">'
+      + Q.ages.map(function (a) { return chip('basic.age', a.v, a.t, b.age === a.v); }).join('') + '</div></div>'
+      + '<div class="field"><p class="field-label" id="lb-gender">성별</p>'
+      + '<div class="chips" data-group="single" role="group" aria-labelledby="lb-gender">'
+      + Q.genders.map(function (g) { return chip('basic.gender', g.v, g.t, b.gender === g.v); }).join('') + '</div></div>'
+      + '<div class="switch-list" data-group="switch">'
+      + '<div class="switch-row"><div class="switch-txt"><p class="switch-t">여성 건강 섹션</p>'
+      + '<p class="switch-s">생리통·PMS·주기·Y존·갱년기 항목을 함께 봅니다</p></div>'
+      + '<button class="switch" type="button" role="switch" data-set="basic.female" aria-checked="' + (femaleOn() ? 'true' : 'false') + '" aria-label="여성 건강 섹션 포함"><span></span></button></div>'
+      + '</div>'
+      + '</section>'
+      + '<section class="card"><h3 class="card-title">이번 기록</h3>'
+      + '<div class="field"><label class="field-label" for="f-mood">오늘 전반적 컨디션</label>'
+      + '<div class="slider-block"><div class="slider-row">'
+      + '<input class="range" id="f-mood" type="range" min="1" max="10" step="1" value="' + mood + '" aria-describedby="mood-scale">'
+      + '<output class="mood-out" for="f-mood" id="mood-out">' + mood + '<small>/10</small></output></div>'
+      + '<div class="slider-scale" id="mood-scale"><span>매우 나쁨</span><span>보통</span><span>매우 좋음</span></div>'
+      + '</div></div>'
+      + '<div class="field"><p class="field-label" id="lb-mode">기록 모드</p>'
+      + '<div class="choices" data-group="choice" role="radiogroup" aria-labelledby="lb-mode">'
+      + Q.modes.map(function (m) { return choiceCard('basic.mode', m.v, m.t, m.s, b.mode === m.v); }).join('') + '</div></div>'
+      + '<div class="field" id="post-point"' + (b.mode === 'post' ? '' : ' hidden') + '>'
+      + '<p class="field-label" id="lb-point">재체크 시점</p>'
+      + '<div class="chips" data-group="single" role="group" aria-labelledby="lb-point">'
+      + Q.postPoints.map(function (p) { return chip('basic.point', p.v, p.t, b.point === p.v); }).join('') + '</div></div>'
+      + '</section>';
+    updateMoodUI(mood);
+  }
+
+  function updateMoodUI(v) {
+    var out = $('#mood-out');
+    if (out) out.innerHTML = v + '<small>/10</small>';
+    var r = $('#f-mood');
+    if (r) r.style.setProperty('--pct', ((v - 1) / 9 * 100) + '%');
+  }
+
+  /* ---------- 2단계 ---------- */
+  function renderStep2() {
+    var el = $('#step-2');
+    el.innerHTML = ''
+      + '<div class="step-head"><p class="step-no">2 / 5</p><h2>계통별 현재 증상</h2>'
+      + '<p class="step-sub">' + esc(Q.symHint) + ' ‘자주’ 이상으로 표시한 항목이 집중 관리 영역이 됩니다.</p></div>'
+      + '<div class="meter-row"><p class="meter" id="sym-meter">응답 <b>0</b> / 0 항목</p>'
+      + '<button class="btn-mini" type="button" data-expand="all" id="expand-all">모두 펼치기</button></div>'
+      + '<div id="sys-wrap">' + Q.systems.map(sysCard).join('') + '</div>';
+    var fEl = el.querySelector('[data-sys="female"]');
+    if (fEl) fEl.hidden = !femaleOn();
+    refreshBadges();
+    updateExpandLabel();
+  }
+
+  function sysCard(sys) {
+    var open = !!openSys[sys.id];
+    var items = sys.items.map(function (it) {
+      var val = S.sym[it.id];
+      return '<div class="item">'
+        + '<div><p class="item-label">' + esc(it.t) + (it.hint ? '<span class="item-hint">' + esc(it.hint) + '</span>' : '') + '</p></div>'
+        + '<div class="scale" data-group="scale" data-scale="sym" role="group" aria-label="' + esc(it.t) + ' 정도">'
+        + Q.symScale.map(function (s) { return scaleBtn('sym.' + it.id, s.v, s.t, val === s.v); }).join('')
+        + '</div></div>';
+    }).join('');
+    return '<article class="card sys" data-sys="' + sys.id + '">'
+      + '<button class="sys-head" type="button" data-syshead="' + sys.id + '" aria-expanded="' + open + '" aria-controls="body-' + sys.id + '">'
+      + '<span class="sys-name">' + esc(sys.name) + '</span>'
+      + '<span class="badge" data-badge="' + sys.id + '">0/' + sys.items.length + '</span>'
+      + '<span class="chev" aria-hidden="true"></span></button>'
+      + '<div class="sys-body" id="body-' + sys.id + '"' + (open ? '' : ' hidden') + '>'
+      + items
+      + '<button class="all-none" type="button" data-allnone="' + sys.id + '">이 계통 모두 ‘없음’으로</button>'
+      + '</div></article>';
+  }
+
+  function activeSystems() {
+    return Q.systems.filter(function (s) { return !s.femaleOnly || femaleOn(); });
+  }
+
+  function refreshBadges() {
+    Q.systems.forEach(function (sys) {
+      var b = document.querySelector('[data-badge="' + sys.id + '"]');
+      if (!b) return;
+      var n = sys.items.filter(function (it) { return S.sym[it.id] != null; }).length;
+      b.textContent = n + '/' + sys.items.length;
+      b.classList.toggle('is-full', n === sys.items.length);
+    });
+    var meter = $('#sym-meter');
+    if (meter) {
+      var tot = 0, ans = 0;
+      activeSystems().forEach(function (sys) {
+        tot += sys.items.length;
+        sys.items.forEach(function (it) { if (S.sym[it.id] != null) ans++; });
+      });
+      meter.innerHTML = '응답 <b>' + ans + '</b> / ' + tot + ' 항목';
+    }
+  }
+
+  function updateExpandLabel() {
+    var btn = $('#expand-all');
+    if (!btn) return;
+    var allOpen = activeSystems().every(function (s) { return !!openSys[s.id]; });
+    btn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+  }
+
+  /* ---------- 3단계 ---------- */
+  function renderStep3() {
+    var n = familyList().length;
+    $('#step-3').innerHTML = ''
+      + '<div class="step-head"><p class="step-no">3 / 5</p><h2>유전·가족력</h2>'
+      + '<p class="step-sub">질환을 판단하려는 것이 아니라, 장기적으로 함께 살펴볼 항목을 적어 두는 단계입니다.</p></div>'
+      + '<p class="disclaimer">가족력은 부모·형제·조부모(직계)를 기준으로 적습니다. ‘2명 이상·조기’는 직계에서 두 명 이상이거나 50세 전 발병한 경우입니다.</p>'
+      + '<div class="meter-row"><p class="meter" id="fam-meter">기록 <b>' + n + '</b>건</p></div>'
+      + '<section class="card"><h3 class="card-title">가족·친척 질환 이력</h3>'
+      + '<div class="stack">' + Q.family.map(famRow).join('') + '</div>'
+      + '<div class="field" id="fam-cancer-note"' + (S.fam.cancer >= 1 ? '' : ' hidden') + '>'
+      + '<label class="field-label" for="f-cancer">암 종류 <span class="opt">선택</span></label>'
+      + '<input class="input" id="f-cancer" type="text" data-text="famNote.cancer" value="' + esc(S.famNote.cancer) + '" placeholder="예: 위암(부), 유방암(모)"></div>'
+      + '</section>'
+      + '<section class="card"><h3 class="card-title">기타 가족력 메모</h3>'
+      + '<textarea class="textarea" data-text="famNote.other" placeholder="위 목록에 없는 질환이나 가족력 메모를 적어 주세요.">' + esc(S.famNote.other) + '</textarea>'
+      + '</section>';
+  }
+
+  function famRow(f) {
+    var lv = S.fam[f.id];
+    return '<div class="item">'
+      + '<div><p class="item-label">' + esc(f.t) + (f.hint ? '<span class="item-hint">' + esc(f.hint) + '</span>' : '') + '</p></div>'
+      + '<div class="scale scale-3" data-group="scale" data-scale="fam" role="group" aria-label="' + esc(f.t) + ' 가족력">'
+      + Q.famLevels.map(function (l) { return scaleBtn('fam.' + f.id, l.v, l.t, lv === l.v); }).join('')
+      + '</div></div>';
+  }
+
+  /* ---------- 4단계 ---------- */
+  function renderStep4() {
+    $('#step-4').innerHTML = ''
+      + '<div class="step-head"><p class="step-no">4 / 5</p><h2>복용·안전·생활습관</h2>'
+      + '<p class="step-sub">함께 드시는 약과 피해야 할 조건, 평소 습관을 적습니다. 음용 전 확인 사항이 여기서 나옵니다.</p></div>'
+      + '<section class="card"><h3 class="card-title">복용 중인 약·건기식</h3>'
+      + '<div class="chips" data-group="multi" role="group" aria-label="복용 중인 약">'
+      + Q.meds.map(function (m) { return chip('med.' + m.id, m.id, m.t, !!S.med[m.id]); }).join('') + '</div>'
+      + '<div class="field"><label class="field-label" for="f-medother">기타 복용 이름 <span class="opt">선택</span></label>'
+      + '<input class="input" id="f-medother" type="text" data-text="medOther" value="' + esc(S.medOther) + '" placeholder="예: 오메가3, 철분제, 유산균"></div>'
+      + '</section>'
+      + '<section class="card"><h3 class="card-title">음용 전 안전 체크</h3>'
+      + '<div class="switch-list" data-group="switch">'
+      + Q.safety.map(function (s) { return switchRow('safe.' + s.id, s.t, s.d, !!S.safe[s.id]); }).join('') + '</div>'
+      + '<div class="field"><label class="field-label" for="f-safenote">알레르기·주의 메모 <span class="opt">선택</span></label>'
+      + '<input class="input" id="f-safenote" type="text" data-text="safeNote" value="' + esc(S.safeNote) + '" placeholder="예: 표고버섯 접촉 시 두드러기"></div>'
+      + '</section>'
+      + '<section class="card"><h3 class="card-title">생활습관</h3>'
+      + Q.lifestyle.map(lifeGroup).join('')
+      + '<div class="field"><p class="field-label" id="lb-stress">스트레스 강도</p>'
+      + '<div class="chips chips-5" data-group="single" role="group" aria-labelledby="lb-stress">'
+      + [1, 2, 3, 4, 5].map(function (n) { return chip('life.stress', String(n), String(n), String(S.life.stress) === String(n)); }).join('')
+      + '</div><div class="slider-scale"><span>낮음</span><span>보통</span><span>높음</span></div></div>'
+      + '</section>'
+      + '<section class="card"><h3 class="card-title">가장 먼저 좋아졌으면 하는 것</h3>'
+      + '<textarea class="textarea" data-text="goal" placeholder="예: 아침에 일어날 때의 무기력, 생리 전 붓기">' + esc(S.goal) + '</textarea>'
+      + '</section>';
+  }
+
+  function lifeGroup(l) {
+    var cur = S.life[l.id];
+    return '<div class="field"><p class="field-label" id="lb-' + l.id + '">' + esc(l.t) + '</p>'
+      + '<div class="chips" data-group="single" role="group" aria-labelledby="lb-' + l.id + '">'
+      + l.opts.map(function (o) { return chip('life.' + l.id, o.v, o.t, cur === o.v); }).join('')
+      + '</div></div>';
+  }
+
+  /* ---------- 계산 ---------- */
+  function model() {
+    var systems = activeSystems().map(function (s) {
+      var raw = 0, answered = 0, hi = [];
+      s.items.forEach(function (it) {
+        var v = S.sym[it.id];
+        if (v != null) {
+          answered++;
+          raw += v;
+          if (v >= 2) hi.push({ t: it.t, v: v });
+        }
+      });
+      var max = s.items.length * 3;
+      return { id: s.id, name: s.name, short: s.short, raw: raw, max: max, score: Math.round(raw / max * 100), answered: answered, count: s.items.length, hi: hi };
+    });
+    var raw = 0, max = 0, answered = 0, count = 0;
+    systems.forEach(function (x) { raw += x.raw; max += x.max; answered += x.answered; count += x.count; });
+    return { systems: systems, total: max ? Math.round(raw / max * 100) : 0, answered: answered, count: count };
+  }
+
+  function bandOf(v) {
+    if (v >= 50) return { key: 'high', label: '높음' };
+    if (v >= 21) return { key: 'mid', label: '보통' };
+    return { key: 'low', label: '낮음' };
+  }
+
+  function alerts() {
+    var out = [];
+    var m = S.med;
+    var others = [];
+    Q.meds.forEach(function (x) {
+      if (x.id !== 'other' && x.id !== 'anticoag' && m[x.id]) others.push(x.t);
+    });
+    if (m.anticoag) out.push({ t: '항응고제·아스피린 복용', d: '복용 중인 항응고제·아스피린이 있습니다. 음용 전 전문가·주치의 확인을 권장합니다.' });
+    if (others.length) out.push({ t: '복용 중인 약 ' + others.length + '종', d: '음용 전 전문가·주치의와 먼저 확인을 권장합니다. (' + others.join(', ') + ')' });
+    if (m.other) out.push({ t: '기타 복용' + (S.medOther ? ' · ' + S.medOther : ''), d: '기타 복용 중인 약·건기식의 성분을 전문가와 함께 확인하세요.' });
+    if (S.safe.allergy) out.push({ t: '버섯·식품 알레르기', d: '제품 성분표의 버섯 종류를 먼저 확인하세요.' + (S.safeNote ? ' 메모: ' + S.safeNote : '') });
+    if (S.safe.pregnant) out.push({ t: '임신·수유 중(또는 계획)', d: '음용 전 전문가 상담을 권장합니다.' });
+    if (S.safe.surgery) out.push({ t: '수술 예정(2주 이내)', d: '음용 시기를 주치의와 상의하세요.' });
+    if (S.safe.organ) out.push({ t: '신장·간 질환 진단 이력', d: '음용 전 전문가 확인을 권장합니다.' });
+    return out;
+  }
+
+  function familyList() {
+    var out = [];
+    Q.family.forEach(function (f) {
+      var lv = S.fam[f.id];
+      if (lv != null && lv >= 1) {
+        out.push({ id: f.id, name: f.t, level: labelOf(Q.famLevels, lv), note: Q.familyNotes[f.id] || '' });
+      }
+    });
+    return out;
+  }
+
+  function loadSnaps() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(P + 'snapshot.') === 0) {
+          try {
+            var o = JSON.parse(localStorage.getItem(k));
+            if (o && o.ts) out.push(o);
+          } catch (e) { /* 깨진 기록은 건너뜀 */ }
+        }
+      }
+    } catch (e) { /* 저장소를 읽을 수 없음 */ }
+    out.sort(function (a, b) { return a.ts - b.ts; });
+    return out;
+  }
+
+  function pickBaseline(snaps) {
+    if (!snaps.length) return null;
+    var sel = Number(readRaw('report.baseline'));
+    var found = null;
+    if (sel) {
+      for (var i = 0; i < snaps.length; i++) if (snaps[i].ts === sel) found = snaps[i];
+    }
+    if (found) return found;
+    var pre = snaps.filter(function (s) { return s.mode === 'pre'; });
+    return pre.length ? pre[pre.length - 1] : snaps[snaps.length - 1];
+  }
+
+  function modeLabel() {
+    if (S.basic.mode === 'post') {
+      var p = labelOf(Q.postPoints, S.basic.point);
+      return '음용 후 재체크' + (p ? ' · ' + p : '');
+    }
+    return '음용 전 사전 문진';
+  }
+
+  function shortMode(s) {
+    if (s.mode === 'pre') return '음용 전 기준선';
+    return '음용 후' + (s.pointT ? ' · ' + s.pointT : '');
+  }
+
+  function deltaText(d) { return d > 0 ? '▲ ' + d : (d < 0 ? '▼ ' + Math.abs(d) : '변화 없음'); }
+  function deltaSpan(d) {
+    var cls = d > 0 ? 'up' : (d < 0 ? 'down' : 'flat');
+    return '<span class="ddelta ' + cls + '">' + (d > 0 ? '▲ ' + d : (d < 0 ? '▼ ' + Math.abs(d) : '–')) + '</span>';
+  }
+
+  /* ---------- 레이더 ---------- */
+  function radarSVG(M) {
+    var sys = M.systems, n = sys.length;
+    if (!n) return '';
+    var cx = 190, cy = 168, R = 96, LR = 124;
+    function pt(f, i) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      return [cx + Math.cos(a) * R * f, cy + Math.sin(a) * R * f];
+    }
+    var s = '<svg viewBox="0 0 380 340" role="img" aria-label="' + esc(radarAlt(M)) + '">';
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      var p = [];
+      for (var i = 0; i < n; i++) { var q = pt(f, i); p.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); }
+      s += '<polygon class="radar-ring" points="' + p.join(' ') + '"/>';
+    });
+    for (var i = 0; i < n; i++) {
+      var e = pt(1, i);
+      s += '<line class="radar-axis" x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '"/>';
+    }
+    var poly = [], dots = '';
+    sys.forEach(function (x, j) {
+      var f = Math.max(0, Math.min(100, x.score)) / 100;
+      var q = pt(f, j);
+      poly.push(q[0].toFixed(1) + ',' + q[1].toFixed(1));
+      dots += '<circle class="radar-dot" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3"/>';
+    });
+    s += '<polygon class="radar-poly" points="' + poly.join(' ') + '"/>' + dots;
+    sys.forEach(function (x, j) {
+      var a = -Math.PI / 2 + j * 2 * Math.PI / n;
+      var lx = cx + Math.cos(a) * LR, ly = cy + Math.sin(a) * LR;
+      var anchor = Math.cos(a) > 0.35 ? 'start' : (Math.cos(a) < -0.35 ? 'end' : 'middle');
+      var dy = Math.sin(a) > 0.5 ? 14 : (Math.sin(a) < -0.5 ? -2 : 5);
+      s += '<text class="radar-label" x="' + lx.toFixed(1) + '" y="' + (ly + dy).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(x.short) + '</text>';
+    });
+    return s + '</svg>';
+  }
+  function radarAlt(M) {
+    return '계통별 부담도 레이더 차트. ' + M.systems.map(function (x) { return x.name + ' ' + x.score; }).join(', ') + '. 100점 만점.';
+  }
+
+  /* ---------- 5단계 ---------- */
+  function renderReport() {
+    var M = model();
+    var top = M.systems.filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    var al = alerts();
+    var fams = familyList();
+    var snaps = loadSnaps();
+    var now = new Date();
+    var band = bandOf(M.total);
+    var h = [];
+
+    h.push('<div class="step-head"><p class="step-no">5 / 5</p><h2>결과 리포트</h2>'
+      + '<p class="step-sub">응답을 계통별로 모아 지금의 부담도와 음용 전 확인 사항을 정리했습니다.</p></div>');
+    h.push('<p class="disclaimer">이 문진표는 의료 진단이 아니며, 음용 전 컨디션과 가족력을 정리해 음용 전후 변화를 비교하기 위한 사전 체크용입니다.</p>');
+
+    var who = personLabel();
+    h.push('<section class="card hero">'
+      + '<p class="hero-who' + (who ? '' : ' is-empty') + '"><span class="hero-who-k">문진 대상</span><span class="hero-who-v">' + esc(who || '이름 미입력') + '</span></p>'
+      + '<div class="hero-top"><span class="hero-label">계통 종합 부담도</span><span class="tag tag-' + band.key + '">' + band.label + '</span></div>'
+      + '<p class="hero-score">' + M.total + '<span class="hero-of">/ 100</span></p>'
+      + '<p class="hero-meta">' + esc(heroMeta(M, top)) + '</p>'
+      + '<p class="hero-mode">' + esc(modeLabel()) + ' · ' + esc(fmtDT(now)) + ' 지금 화면 기준</p>'
+      + '</section>');
+
+    h.push('<section class="card"><h3 class="card-title">음용 전 확인 사항</h3>');
+    if (!al.length) {
+      h.push('<p class="quiet">체크된 주의 항목이 없습니다. 복용 중인 약이나 알레르기가 있다면 상담 때 함께 알려 주세요.</p>');
+    } else {
+      h.push('<ul class="alerts">' + al.map(function (a) {
+        return '<li class="alert"><span class="alert-dot" aria-hidden="true"></span><div><p class="alert-t">' + esc(a.t) + '</p><p class="alert-d">' + esc(a.d) + '</p></div></li>';
+      }).join('') + '</ul>');
+    }
+    h.push('</section>');
+
+    h.push('<section class="card"><h3 class="card-title">Top 3 집중 관리 영역</h3>');
+    if (!top.length) {
+      h.push('<p class="quiet">' + (M.answered ? '‘자주’ 이상으로 표시한 항목이 없어 집중 관리 영역이 비어 있습니다.' : '2단계에서 증상을 표시하면 이곳에 집중 관리 영역이 나옵니다.') + '</p>');
+    } else {
+      h.push('<ol class="top3">' + top.map(function (x, i) {
+        var tags = x.hi.slice(0, 4).map(function (y) { return '<span class="symtag">' + esc(y.t) + '</span>'; }).join('');
+        return '<li class="top-item"><span class="rank" aria-hidden="true">' + (i + 1) + '</span><div class="top-body">'
+          + '<p class="top-name">' + esc(x.name) + '<span class="top-score">' + x.score + '</span></p>'
+          + (tags ? '<p class="top-tags">' + tags + '</p>' : '<p class="top-tags quiet small">‘자주’ 이상으로 표시한 항목은 없습니다</p>')
+          + '</div></li>';
+      }).join('') + '</ol>');
+    }
+    h.push('</section>');
+
+    h.push('<div class="report-grid">');
+    h.push('<section class="card"><h3 class="card-title">계통별 부담도</h3><figure class="radar-fig">' + radarSVG(M) + '</figure></section>');
+    h.push('<section class="card"><h3 class="card-title">점수</h3><ul class="bars">' + M.systems.map(function (x) {
+      var b = bandOf(x.score);
+      return '<li class="bar-row"><div class="bar-top"><span class="bar-name">' + esc(x.name) + '</span>'
+        + '<span class="bar-val">' + x.score + '<small>' + b.label + '</small></span></div>'
+        + '<div class="bar-track"><div class="bar-fill is-' + b.key + '" style="width:' + x.score + '%"></div></div></li>';
+    }).join('') + '</ul>'
+      + (M.answered < M.count ? '<p class="quiet small">' + (M.count - M.answered) + '개 항목은 응답이 없어 0으로 계산했습니다.</p>' : '')
+      + '</section>');
+    h.push('</div>');
+
+    h.push('<section class="card"><h3 class="card-title">가족력 · 장기 관리 유의 포인트</h3>');
+    if (!fams.length) {
+      h.push('<p class="quiet">기록된 가족력이 없습니다.</p>');
+    } else {
+      h.push('<ul class="famlist">' + fams.map(function (f) {
+        return '<li><p class="fam-head">' + esc(f.name) + '<span class="fam-lv">' + esc(f.level) + '</span></p>'
+          + '<p class="fam-note">' + esc(f.note) + '</p></li>';
+      }).join('') + '</ul>');
+      if (S.famNote.cancer) h.push('<p class="quiet small">암 종류 메모: ' + esc(S.famNote.cancer) + '</p>');
+      if (S.famNote.other) h.push('<p class="quiet small">기타 가족력: ' + esc(S.famNote.other) + '</p>');
+    }
+    h.push('</section>');
+
+    h.push(compareSection(snaps, M));
+    h.push(recordsSection(snaps));
+    h.push(actionsSection());
+
+    $('#step-5').innerHTML = h.join('');
+  }
+
+  function heroMeta(M, top) {
+    if (M.answered === 0) return '아직 표시한 증상 항목이 없습니다. 2단계에서 증상을 골라 주세요.';
+    var s = M.count + '개 항목 중 ' + M.answered + '개 응답';
+    if (top.length) s = josa(top[0].name, '가/이') + ' 가장 높습니다 · ' + s;
+    return s;
+  }
+
+  function compareSection(snaps, M) {
+    var h = ['<section class="card"><h3 class="card-title">음용 전 기록과 비교</h3>'];
+    if (!snaps.length) {
+      h.push('<p class="quiet">저장된 기록이 없습니다. 지금 문진을 저장하면 다음 재체크 때 계통별 변화를 비교할 수 있습니다.</p></section>');
+      return h.join('');
+    }
+    var base = pickBaseline(snaps);
+    h.push('<div class="base-chips" role="group" aria-label="비교 기준 기록">');
+    snaps.slice().reverse().forEach(function (s) {
+      h.push('<button type="button" class="base-chip" data-baseline="' + s.ts + '" aria-pressed="' + (base && base.ts === s.ts ? 'true' : 'false') + '">'
+        + esc(shortMode(s)) + ' · ' + esc(s.at) + '</button>');
+    });
+    h.push('</div>');
+    if (M.answered === 0) {
+      h.push('<p class="quiet">증상을 응답하면 위 기록과 비교한 변화가 표시됩니다.</p></section>');
+      return h.join('');
+    }
+    h.push('<p class="quiet small">' + esc(base.at) + ' 기록과 비교했습니다. ▲는 부담도가 늘어난 항목, ▼는 줄어든 항목입니다.</p>');
+    h.push('<ul class="dlist">');
+    h.push('<li class="drow"><span class="dname">종합</span><span class="dvals">' + base.total + ' → <b>' + M.total + '</b></span>' + deltaSpan(M.total - base.total) + '</li>');
+    M.systems.forEach(function (x) {
+      var p = (base.systems || []).filter(function (y) { return y.id === x.id; })[0];
+      if (!p) return;
+      h.push('<li class="drow"><span class="dname">' + esc(x.name) + '</span><span class="dvals">' + p.score + ' → <b>' + x.score + '</b></span>' + deltaSpan(x.score - p.score) + '</li>');
+    });
+    h.push('</ul></section>');
+    return h.join('');
+  }
+
+  function sysLine(s) {
+    return (s.systems || []).map(function (x) { return (x.short || x.name) + ' ' + x.score; }).join(' · ');
+  }
+
+  function recordsSection(snaps) {
+    var h = ['<section class="card"><h3 class="card-title">저장된 기록' + (snaps.length ? ' · ' + snaps.length + '건' : '') + '</h3>'];
+    if (!snaps.length) {
+      h.push('<p class="quiet">아직 저장한 기록이 없습니다. 아래 저장 버튼을 누르면 이 문진이 기록으로 남습니다.</p></section>');
+      return h.join('');
+    }
+    var base = pickBaseline(snaps);
+    var me = personLabel();
+    h.push('<ul class="reclist">');
+    snaps.slice().reverse().forEach(function (s) {
+      var isBase = base && base.ts === s.ts;
+      var who = snapWho(s);
+      var mine = !!(me && who && me === who);
+      h.push('<li class="rec' + (mine ? ' is-mine' : '') + '">');
+      if (pendingDel === s.ts) {
+        h.push('<div class="del-confirm"><p>이 기록을 지울까요? 되돌릴 수 없습니다.</p>'
+          + '<button class="btn btn-danger" type="button" data-delyes="' + s.ts + '">지우기</button>'
+          + '<button class="btn" type="button" data-delno="1">취소</button></div>');
+      } else {
+        h.push('<div class="rec-top">'
+          + '<button class="rec-pick" type="button" data-baseline="' + s.ts + '" aria-pressed="' + (isBase ? 'true' : 'false') + '">'
+          + '<span class="rec-mode">' + esc(shortMode(s)) + '</span><span class="rec-at">' + esc(s.at) + '</span></button>'
+          + '<span class="rec-total">' + s.total + '</span></div>');
+        if (who) h.push('<p class="rec-who">' + esc(who) + '</p>');
+        h.push('<p class="rec-sys">' + esc(sysLine(s)) + '</p>');
+        h.push('<div class="rec-foot">' + (isBase ? '<span class="rec-tag">비교 기준</span>' : '<span class="quiet small">눌러서 비교 기준으로</span>')
+          + (mine ? '<span class="rec-tag rec-same">현재 문진 대상</span>' : '')
+          + '<button class="btn-mini" type="button" data-del="' + s.ts + '">삭제</button></div>');
+      }
+      h.push('</li>');
+    });
+    h.push('</ul>');
+    if (snaps.length > 1) h.push('<p class="quiet small">기록을 누르면 그 기록을 비교 기준으로 삼습니다.</p>');
+    h.push('</section>');
+    return h.join('');
+  }
+
+  function actionsSection() {
+    var label = S.basic.mode === 'post' ? '재체크 기록 저장' : '사전 문진 저장';
+    var h = ['<section class="card actions-card">'];
+    h.push('<button class="btn btn-primary btn-wide" type="button" data-act="save">' + label + '</button>');
+    h.push('<div class="act-row"><button class="btn" type="button" data-act="copy">상담용 요약 복사</button>'
+      + '<button class="btn" type="button" data-act="txt">텍스트로 저장 (.txt)</button></div>');
+    h.push('<details class="sum-box" id="sum-box"><summary><span>상담용 요약문 보기</span><span class="chev" aria-hidden="true"></span></summary>'
+      + '<pre class="sum-text" id="sum-text">' + esc(summaryText()) + '</pre>'
+      + '<p class="quiet small">상담 자리에서 요약문을 길게 눌러 전체 선택한 뒤 복사할 수 있습니다.</p></details>');
+    if (resetOpen) {
+      h.push('<div class="reset-confirm"><p>응답을 모두 지웁니다. 저장한 기록은 남습니다.</p>'
+        + '<div class="act-row"><button class="btn btn-danger" type="button" data-act="resetyes">응답 지우기</button>'
+        + '<button class="btn" type="button" data-act="resetno">취소</button></div></div>');
+    } else {
+      h.push('<button class="btn btn-quiet" type="button" data-act="reset">응답 초기화</button>');
+    }
+    h.push('</section>');
+    return h.join('');
+  }
+
+  /* ---------- 요약문 ---------- */
+  function summaryText() {
+    var M = model();
+    var top = M.systems.filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    var al = alerts();
+    var fams = familyList();
+    var snaps = loadSnaps();
+    var b = S.basic;
+    var L = [];
+    L.push('진경바이오 버섯차 사전 문진 요약');
+    L.push(fmtFull(new Date()) + ' 작성');
+    L.push('');
+    L.push('문진 대상: ' + (personLabel() || '미입력'));
+    L.push('연령대: ' + (labelOf(Q.ages, b.age) || '미입력') + ' / 성별: ' + (b.gender === 'female' ? '여성' : b.gender === 'male' ? '남성' : '미입력'));
+    L.push('기록 모드: ' + modeLabel());
+    L.push('오늘 컨디션: ' + moodVal() + '/10');
+    L.push('');
+    L.push('[계통별 부담도 0~100]');
+    M.systems.forEach(function (x) {
+      L.push('- ' + x.name + ': ' + x.score + ' (' + bandOf(x.score).label + ', 자주 이상 ' + x.hi.length + '개)');
+    });
+    L.push('종합: ' + M.total + ' (' + bandOf(M.total).label + ') / 응답 ' + M.answered + '·' + M.count + '항목');
+    L.push('');
+    L.push('[Top 3 집중 관리 영역]');
+    if (top.length) {
+      top.forEach(function (x, i) {
+        L.push((i + 1) + '. ' + x.name + ' ' + x.score + (x.hi.length ? ' — ' + x.hi.map(function (h) { return h.t; }).join(', ') : ''));
+      });
+    } else L.push('표시된 증상 없음');
+    L.push('');
+    L.push('[음용 전 확인 사항]');
+    if (al.length) al.forEach(function (a) { L.push('- ' + a.t + ': ' + a.d); });
+    else L.push('- 체크된 주의 항목 없음');
+    L.push('');
+    L.push('[가족력]');
+    if (fams.length) fams.forEach(function (f) { L.push('- ' + f.name + ' (' + f.level + ')'); });
+    else L.push('- 기록 없음');
+    if (S.famNote.cancer) L.push('- 암 종류: ' + S.famNote.cancer);
+    if (S.famNote.other) L.push('- 기타: ' + S.famNote.other);
+    var base = snaps.length ? pickBaseline(snaps) : null;
+    if (base && M.answered) {
+      L.push('');
+      L.push('[기준 기록 대비 변화] ' + shortMode(base) + ' · ' + base.at);
+      L.push('- 종합: ' + base.total + ' → ' + M.total + ' (' + deltaText(M.total - base.total) + ')');
+      M.systems.forEach(function (x) {
+        var p = (base.systems || []).filter(function (y) { return y.id === x.id; })[0];
+        if (p) L.push('- ' + x.name + ': ' + p.score + ' → ' + x.score + ' (' + deltaText(x.score - p.score) + ')');
+      });
+    }
+    if (S.goal) {
+      L.push('');
+      L.push('[가장 먼저 좋아졌으면 하는 것]');
+      L.push(S.goal);
+    }
+    L.push('');
+    L.push('※ 이 문진은 의료 진단이 아닙니다. 음용 전후 변화를 비교하기 위한 참고 기록입니다.');
+    return L.join('\n');
+  }
+
+  /* ---------- 동작 ---------- */
+  function toast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+
+  function goto(n) {
+    n = Math.max(1, Math.min(5, n));
+    S.step = n;
+    try { sessionStorage.setItem(P + 'step', String(n)); } catch (e) { /* 무시 */ }
+    [1, 2, 3, 4, 5].forEach(function (k) {
+      var s = $('#step-' + k);
+      if (s) s.hidden = k !== n;
+    });
+    $$('.step-btn').forEach(function (b) {
+      b.setAttribute('aria-current', Number(b.dataset.step) === n ? 'step' : 'false');
+    });
+    $('#pg-label').textContent = Q.steps[n - 1].name;
+    $('#pg-count').textContent = n + ' / 5';
+    $('#pg-fill').style.width = (n / 5 * 100) + '%';
+    $('#pg-bar').setAttribute('aria-valuenow', String(n));
+    $('#actionbar').hidden = n === 5;
+    $('#btn-prev').disabled = n === 1;
+    $('#btn-next').textContent = n === 4 ? '결과 보기' : (n < 5 ? '다음 · ' + Q.steps[n].short : '결과 보기');
+    if (n === 2) refreshBadges();
+    if (n === 3) renderStep3();
+    if (n === 5) renderReport();
+    window.scrollTo(0, 0);
+  }
+
+  function handleSet(el) {
+    var grp = el.closest('[data-group]');
+    var type = grp ? grp.dataset.group : 'single';
+    var k = el.dataset.set;
+    var v = el.dataset.v;
+    if (type === 'multi' || type === 'switch') {
+      setVal(k, !getVal(k));
+    } else if (type === 'scale') {
+      setVal(k, Number(v));
+    } else {
+      setVal(k, v);
+    }
+    if (grp) {
+      if (type === 'multi' || type === 'switch') {
+        $$('[data-set]', grp).forEach(function (b) {
+          var on = !!getVal(b.dataset.set);
+          b.setAttribute(type === 'switch' ? 'aria-checked' : 'aria-pressed', on ? 'true' : 'false');
+        });
+      } else {
+        var cur = getVal(k);
+        $$('[data-set]', grp).forEach(function (b) {
+          var on;
+          if (type === 'scale') on = cur != null && Number(b.dataset.v) === Number(cur);
+          else on = String(b.dataset.v) === String(cur == null ? '' : cur);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (type === 'choice') b.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
+      }
+    }
+    afterSet(k);
+  }
+
+  function afterSet(k) {
+    if (k === 'basic.gender') {
+      var f = S.basic.gender === 'female';
+      setVal('basic.female', f);
+      var sw = document.querySelector('[data-set="basic.female"]');
+      if (sw) sw.setAttribute('aria-checked', f ? 'true' : 'false');
+      applyFemale();
+    }
+    if (k === 'basic.female') applyFemale();
+    if (k === 'basic.mode') {
+      var pp = $('#post-point');
+      if (pp) pp.hidden = S.basic.mode !== 'post';
+    }
+    if (k.indexOf('sym.') === 0) refreshBadges();
+    if (k === 'fam.cancer') {
+      var note = $('#fam-cancer-note');
+      if (note) note.hidden = !(S.fam.cancer >= 1);
+    }
+    if (k.indexOf('fam.') === 0) {
+      var fm = $('#fam-meter');
+      if (fm) fm.innerHTML = '기록 <b>' + familyList().length + '</b>건';
+    }
+  }
+
+  function applyFemale() {
+    var card = document.querySelector('[data-sys="female"]');
+    if (card) card.hidden = !femaleOn();
+    refreshBadges();
+  }
+
+  function toggleSys(id) {
+    openSys[id] = !openSys[id];
+    var card = document.querySelector('[data-sys="' + id + '"]');
+    if (!card) return;
+    card.querySelector('.sys-head').setAttribute('aria-expanded', String(!!openSys[id]));
+    card.querySelector('.sys-body').hidden = !openSys[id];
+    updateExpandLabel();
+  }
+
+  function expandAll() {
+    var act = activeSystems();
+    var anyClosed = act.some(function (s) { return !openSys[s.id]; });
+    act.forEach(function (s) { openSys[s.id] = anyClosed; });
+    act.forEach(function (s) {
+      var card = document.querySelector('[data-sys="' + s.id + '"]');
+      if (!card) return;
+      card.querySelector('.sys-head').setAttribute('aria-expanded', String(anyClosed));
+      card.querySelector('.sys-body').hidden = !anyClosed;
+    });
+    updateExpandLabel();
+  }
+
+  function setAllNone(id) {
+    var sys = Q.systems.filter(function (s) { return s.id === id; })[0];
+    if (!sys) return;
+    sys.items.forEach(function (it) { setVal('sym.' + it.id, 0); });
+    openSys[id] = true;
+    renderStep2();
+    toast(sys.name + ' 항목을 모두 ‘없음’으로 기록했습니다');
+  }
+
+  function setBaseline(ts) {
+    store('report.baseline', ts);
+    renderReport();
+    toast('비교 기준 기록을 바꿨습니다');
+  }
+
+  function deleteSnap(ts) {
+    store('snapshot.' + ts, '');
+    if (Number(readRaw('report.baseline')) === ts) store('report.baseline', '');
+    pendingDel = null;
+    renderReport();
+    toast('기록을 지웠습니다');
+  }
+
+  function saveSnapshot() {
+    var M = model();
+    var ts = Date.now();
+    var d = new Date(ts);
+    var snap = {
+      ts: ts,
+      at: fmtDT(d),
+      mode: S.basic.mode,
+      point: S.basic.point,
+      pointT: labelOf(Q.postPoints, S.basic.point) || '',
+      total: M.total,
+      answered: M.answered,
+      count: M.count,
+      systems: M.systems.map(function (x) { return { id: x.id, name: x.name, short: x.short, score: x.score }; }),
+      hi: M.systems.reduce(function (a, x) { return a.concat(x.hi.map(function (h) { return h.t; })); }, []).slice(0, 8),
+      fam: familyList().map(function (f) { return f.name + '(' + f.level + ')'; }),
+      alerts: alerts().map(function (a) { return a.t; }),
+      basic: { name: S.basic.name, age: labelOf(Q.ages, S.basic.age) || '', gender: S.basic.gender, phoneLast4: phoneDigits(S.basic.phoneLast4), mood: S.basic.mood },
+      goal: S.goal
+    };
+    store('snapshot.' + ts, JSON.stringify(snap));
+    if (S.basic.mode === 'pre') store('report.baseline', ts);
+    renderReport();
+    toast((S.basic.mode === 'post' ? '재체크' : '사전 문진') + ' 기록을 저장했습니다 · ' + snap.at);
+  }
+
+  function doCopy() {
+    var txt = summaryText();
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch (e) { ok = false; }
+    if (ok) {
+      toast('상담용 요약을 복사했습니다');
+      return;
+    }
+    var box = document.getElementById('sum-box');
+    if (box) box.open = true;
+    toast('이 화면에서는 자동 복사가 막혀 있습니다. 아래 요약문을 길게 눌러 복사해 주세요.');
+  }
+
+  function doTxt() {
+    var txt = summaryText();
+    var d = new Date();
+    var name = '버섯차-문진-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.txt';
+    try {
+      var blob = new Blob(['\ufeff' + txt], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 3000);
+      toast('텍스트 파일로 저장했습니다');
+    } catch (e) {
+      toast('저장하지 못했습니다. 상담용 요약 복사를 이용해 주세요.');
+    }
+  }
+
+  function clearAnswers() {
+    var del = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(P) === 0 && k.indexOf(P + 'snapshot.') !== 0) del.push(k);
+      }
+      del.forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) { /* 무시 */ }
+    S.basic = { name: '', age: '', gender: '', female: null, phoneLast4: '', mood: null, mode: 'pre', point: '' };
+    S.sym = {};
+    S.fam = {};
+    S.famNote = { cancer: '', other: '' };
+    S.med = {};
+    S.medOther = '';
+    S.safe = {};
+    S.safeNote = '';
+    S.life = { stress: null };
+    S.goal = '';
+    openSys = { nerve: true };
+    pendingDel = null;
+  }
+
+  function doAct(act) {
+    if (act === 'save') saveSnapshot();
+    else if (act === 'copy') doCopy();
+    else if (act === 'txt') doTxt();
+    else if (act === 'reset') { resetOpen = true; renderReport(); }
+    else if (act === 'resetno') { resetOpen = false; renderReport(); }
+    else if (act === 'resetyes') {
+      clearAnswers();
+      resetOpen = false;
+      renderStep1(); renderStep2(); renderStep3(); renderStep4();
+      goto(1);
+      toast('응답을 지웠습니다. 저장한 기록은 그대로입니다');
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function (e) {
+    var el;
+    if ((el = e.target.closest('[data-set]'))) { handleSet(el); return; }
+    if ((el = e.target.closest('[data-syshead]'))) { toggleSys(el.dataset.syshead); return; }
+    if ((el = e.target.closest('[data-allnone]'))) { setAllNone(el.dataset.allnone); return; }
+    if (e.target.closest('[data-expand]')) { expandAll(); return; }
+    if ((el = e.target.closest('.step-btn[data-step]'))) { goto(Number(el.dataset.step)); return; }
+    if (e.target.closest('#btn-prev')) { goto(S.step - 1); return; }
+    if (e.target.closest('#btn-next')) { goto(S.step + 1); return; }
+    if ((el = e.target.closest('[data-baseline]'))) { setBaseline(Number(el.dataset.baseline)); return; }
+    if ((el = e.target.closest('[data-del]'))) { pendingDel = Number(el.dataset.del); renderReport(); return; }
+    if ((el = e.target.closest('[data-delyes]'))) { deleteSnap(Number(el.dataset.delyes)); return; }
+    if (e.target.closest('[data-delno]')) { pendingDel = null; renderReport(); return; }
+    if ((el = e.target.closest('[data-act]'))) { doAct(el.dataset.act); }
+  });
+
+  function readText(el) {
+    if (el.dataset && el.dataset.digits) {
+      var clean = phoneDigits(el.value);
+      if (el.value !== clean) el.value = clean;
+      setVal(el.dataset.text, clean);
+      return;
+    }
+    if (el.dataset && el.dataset.text) setVal(el.dataset.text, el.value);
+  }
+
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.id === 'f-mood') { updateMoodUI(Number(el.value)); return; }
+    readText(el);
+  });
+
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.id === 'f-mood') { setVal('basic.mood', Number(el.value)); return; }
+    readText(el);
+  });
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    $('#stepnav').innerHTML = Q.steps.map(function (s, i) {
+      return '<button class="step-btn" type="button" data-step="' + (i + 1) + '" aria-current="' + (i === 0 ? 'step' : 'false') + '">'
+        + '<span class="step-num">' + (i + 1) + '</span><span class="step-label">' + esc(s.short) + '</span></button>';
+    }).join('');
+    renderStep1();
+    renderStep2();
+    renderStep3();
+    renderStep4();
+    var st = 1;
+    try {
+      var sv = sessionStorage.getItem(P + 'step');
+      if (sv) st = Number(sv) || 1;
+    } catch (e) { st = 1; }
+    goto(st);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
